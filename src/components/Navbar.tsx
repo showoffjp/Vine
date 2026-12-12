@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X, Search, Bell, ChevronDown, Sparkles } from "lucide-react";
 import SearchOverlay from "./SearchOverlay";
 import AuthModal from "./AuthModal";
+import { withBase } from "@/lib/site";
 
 type NavItem = { label: string; href: string };
 type NavSection = { title: string; items: NavItem[] };
@@ -564,7 +565,7 @@ export default function Navbar() {
   const handleSignOut = () => {
     localStorage.removeItem("vine_user");
     setUser(null);
-    window.location.href = "/";
+    window.location.href = withBase("/");
   };
 
   useEffect(() => {

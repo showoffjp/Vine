@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Served at https://pharrgo.com/work/vine (the pharrgo.com project proxies
+  // /work/vine/* to this deployment). Keep in sync with BASE_PATH in
+  // src/lib/site.ts.
+  basePath: "/work/vine",
+  async redirects() {
+    return [{ source: "/", destination: "/work/vine", basePath: false, permanent: false }];
+  },
   // Type-checking is run as a separate gate (npx tsc --noEmit) before every
   // commit. Skipping it inside `next build` removes a full type-check pass over
   // ~1,900 routes from the Vercel build, a major contributor to build time.

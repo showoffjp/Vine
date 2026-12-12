@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { usePersistedState } from "@/hooks/usePersistedState";
 import VideoEmbed from "@/components/VideoEmbed";
+import { withBase } from "@/lib/site";
 
 const BG = "#07070F";
 const CARD = "#12121F";
@@ -751,7 +752,7 @@ export default function BiblePage() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch("/api/bible?action=versions");
+        const res = await fetch(withBase("/api/bible?action=versions"));
         if (!res.ok) return;
         const data: ApiVersion[] = await res.json();
         if (cancelled || !Array.isArray(data) || data.length === 0) return;
@@ -991,7 +992,7 @@ export default function BiblePage() {
     setSearchLoading(true);
     setSearchDone(false);
     try {
-      const res = await fetch(`/api/bible?action=search&q=${encodeURIComponent(q)}&bibleId=${searchBibleId}`);
+      const res = await fetch(withBase(`/api/bible?action=search&q=${encodeURIComponent(q)}&bibleId=${searchBibleId}`));
       const json = await res.json();
       const all: SearchHit[] = Array.isArray(json.results) ? json.results : [];
       const scoped = all.filter((r) => {

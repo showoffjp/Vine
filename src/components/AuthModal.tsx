@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { X, Eye, EyeOff, CheckCircle2, ArrowRight } from "lucide-react";
+import { withBase } from "@/lib/site";
 
 const interests = [
   "Theology", "Devotionals", "Mental Health", "Life Hacks",
@@ -59,7 +60,7 @@ export default function AuthModal({ open, onClose, initialMode = "signup" }: Aut
       avatar: (firstName[0] || "V").toUpperCase() + (lastName[0] || "M").toUpperCase(),
     };
     localStorage.setItem("vine_user", JSON.stringify(userData));
-    window.location.href = "/feed";
+    window.location.href = withBase("/feed");
   };
 
   const handleSignIn = () => {
@@ -81,7 +82,7 @@ export default function AuthModal({ open, onClose, initialMode = "signup" }: Aut
       avatar: fName[0].toUpperCase() + lName[0].toUpperCase(),
     };
     localStorage.setItem("vine_user", JSON.stringify(userData));
-    window.location.assign("/feed");
+    window.location.assign(withBase("/feed"));
   };
 
   const handleSocialAuth = (provider: string) => {
@@ -95,7 +96,7 @@ export default function AuthModal({ open, onClose, initialMode = "signup" }: Aut
       avatar: "VB",
     };
     localStorage.setItem("vine_user", JSON.stringify(userData));
-    window.location.assign("/feed");
+    window.location.assign(withBase("/feed"));
   };
 
   return (

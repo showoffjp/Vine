@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { withBase } from "@/lib/site";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -338,7 +339,7 @@ export default function AICompanionPage() {
         .concat(userMsg)
         .map((m) => ({ role: m.role, content: m.content }));
 
-      const res = await fetch("/api/ai-companion", {
+      const res = await fetch(withBase("/api/ai-companion"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: history }),

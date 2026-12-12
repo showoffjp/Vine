@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import VideoEmbed from "@/components/VideoEmbed";
+import { withBase } from "@/lib/site";
 
 export default function Proverbs30GuidePage() {
   const [loaded, setLoaded] = useState(false);
@@ -419,10 +420,10 @@ export default function Proverbs30GuidePage() {
             Agur&rsquo;s great gift to us is not a collection of clever observations. It is the posture of a life: humble before God, anchored in his word, content with daily provision, and alive with wonder at everything he has made. May the study of Proverbs 30 form in you the same generous, grounded, wide-eyed faithfulness.
           </p>
           <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="/proverbs-31-guide" style={{ display: "inline-block", background: PURPLE, color: "#fff", textDecoration: "none", borderRadius: "8px", padding: "14px 28px", fontWeight: 700, fontSize: "0.97rem" }}>
+            <a href={withBase("/proverbs-31-guide")} style={{ display: "inline-block", background: PURPLE, color: "#fff", textDecoration: "none", borderRadius: "8px", padding: "14px 28px", fontWeight: 700, fontSize: "0.97rem" }}>
               Next: Proverbs 31 &rarr;
             </a>
-            <a href="/proverbs-29-guide" style={{ display: "inline-block", background: "transparent", color: TEXT, textDecoration: "none", border: `1px solid ${BORDER}`, borderRadius: "8px", padding: "14px 28px", fontWeight: 600, fontSize: "0.97rem" }}>
+            <a href={withBase("/proverbs-29-guide")} style={{ display: "inline-block", background: "transparent", color: TEXT, textDecoration: "none", border: `1px solid ${BORDER}`, borderRadius: "8px", padding: "14px 28px", fontWeight: 600, fontSize: "0.97rem" }}>
               &larr; Proverbs 29
             </a>
           </div>

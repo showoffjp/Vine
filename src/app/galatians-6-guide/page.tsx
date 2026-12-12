@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import VideoEmbed from "@/components/VideoEmbed";
+import { withBase } from "@/lib/site";
 
 const BG = "#07070F";
 const CARD = "#12121F";
@@ -466,10 +467,10 @@ export default function Galatians6GuidePage() {
 
         {/* Galatians series link */}
         <div style={{ marginTop: 28, display: "flex", gap: 14, flexWrap: "wrap" }}>
-          <a href="/galatians-4-guide" style={{ display: "inline-block", background: `${PURPLE}18`, border: `1px solid ${PURPLE}40`, borderRadius: 10, padding: "12px 20px", color: PURPLE, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
+          <a href={withBase("/galatians-4-guide")} style={{ display: "inline-block", background: `${PURPLE}18`, border: `1px solid ${PURPLE}40`, borderRadius: 10, padding: "12px 20px", color: PURPLE, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
             &larr; Galatians 4 Guide
           </a>
-          <a href="/bible-study" style={{ display: "inline-block", background: `${GREEN}18`, border: `1px solid ${GREEN}40`, borderRadius: 10, padding: "12px 20px", color: GREEN, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
+          <a href={withBase("/bible-study")} style={{ display: "inline-block", background: `${GREEN}18`, border: `1px solid ${GREEN}40`, borderRadius: 10, padding: "12px 20px", color: GREEN, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
             All Bible Studies &rarr;
           </a>
         </div>

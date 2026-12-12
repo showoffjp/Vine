@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import VideoEmbed from "@/components/VideoEmbed";
+import { withBase } from "@/lib/site";
 
 const BG = "#07070F";
 const CARD = "#12121F";
@@ -460,7 +461,7 @@ export default function Isaiah21GuidePage() {
             style={{ color: MUTED, fontSize: 14, lineHeight: 1.7, margin: "0 0 18px", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}
             dangerouslySetInnerHTML={{ __html: "Isaiah 21 is one chapter in a book that has shaped Christian theology more than any other Old Testament text. Explore the Servant Songs, the Comfort Oracles, and the New Creation vision in our full Isaiah guide." }}
           />
-          <a href="/isaiah-guide" style={{ display: "inline-block", background: ROSE, color: "#fff", borderRadius: 10, padding: "12px 28px", fontWeight: 700, fontSize: 15, textDecoration: "none" }}>
+          <a href={withBase("/isaiah-guide")} style={{ display: "inline-block", background: ROSE, color: "#fff", borderRadius: 10, padding: "12px 28px", fontWeight: 700, fontSize: 15, textDecoration: "none" }}>
             Explore the Full Isaiah Guide &rarr;
           </a>
         </div>

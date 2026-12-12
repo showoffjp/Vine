@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, Cormorant_Garamond, Jost } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import NavProgress from "@/components/NavProgress";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, withBase } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -95,10 +95,10 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: withBase("/favicon.ico"),
+    apple: withBase("/apple-touch-icon.png"),
   },
-  manifest: "/manifest.json",
+  manifest: withBase("/manifest.json"),
 };
 
 export default function RootLayout({

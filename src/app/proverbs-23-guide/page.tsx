@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import VideoEmbed from "@/components/VideoEmbed";
+import { withBase } from "@/lib/site";
 
 const BG = "#07070F";
 const CARD = "#12121F";
@@ -529,7 +530,7 @@ export default function Proverbs23GuidePage() {
             style={{ color: MUTED, fontSize: 14, lineHeight: 1.7, margin: "0 0 18px", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}
             dangerouslySetInnerHTML={{ __html: "Proverbs 23 is one chapter in a book that offers the most complete picture of wisdom living in all Scripture. Explore the fear of the Lord, Lady Wisdom, the Proverbs 31 woman, and the full landscape of biblical wisdom in our comprehensive Proverbs guide." }}
           />
-          <a href="/proverbs-guide" style={{ display: "inline-block", background: GOLD, color: "#fff", borderRadius: 10, padding: "12px 28px", fontWeight: 700, fontSize: 15, textDecoration: "none" }}>
+          <a href={withBase("/proverbs-guide")} style={{ display: "inline-block", background: GOLD, color: "#fff", borderRadius: 10, padding: "12px 28px", fontWeight: 700, fontSize: 15, textDecoration: "none" }}>
             Explore the Full Proverbs Guide &rarr;
           </a>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import VideoEmbed from "@/components/VideoEmbed";
+import { withBase } from "@/lib/site";
 
 const BG = "#07070F", CARD = "#12121F", BORDER = "#1E1E32";
 const GREEN = "#3a7d56", PURPLE = "#6B4FBB", TEXT = "#F2F2F8", MUTED = "#9898B3";
@@ -296,7 +297,7 @@ export default function ChristianHolySpiritGuidePage() {
             { label: "Sanctification Guide", href: "/sanctification-guide" },
             { label: "Soteriology Guide", href: "/soteriology-guide" },
           ].map((l) => (
-            <a key={l.href} href={l.href} style={{ padding: "0.4rem 1rem", borderRadius: 999, fontSize: "0.82rem", fontWeight: 700, border: `1px solid ${BORDER}`, color: MUTED, textDecoration: "none" }}>
+            <a key={l.href} href={withBase(l.href)} style={{ padding: "0.4rem 1rem", borderRadius: 999, fontSize: "0.82rem", fontWeight: 700, border: `1px solid ${BORDER}`, color: MUTED, textDecoration: "none" }}>
               {l.label}
             </a>
           ))}

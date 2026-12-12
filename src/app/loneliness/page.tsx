@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import { usePersistedState } from "@/hooks/usePersistedState";
 
 import VideoEmbed from "@/components/VideoEmbed";
+import { withBase } from "@/lib/site";
 
 const BG = "#07070F", CARD = "#12121F", BORDER = "#1E1E32";
 const GREEN = "#3a7d56", PURPLE = "#6B4FBB", TEXT = "#F2F2F8", MUTED = "#9898B3";
@@ -337,7 +338,7 @@ export default function LonelinessPage() {
             { name: "AACC Counselor Directory", desc: "If loneliness has become depression, a Christian counselor can help. Free to search.", href: "https://www.aacc.net/resources/find-a-counselor/", color: PURPLE },
             { name: "Vine Prayer Community", desc: "Post a prayer request on the Vine prayer wall — real people will pray for you.", href: "/prayer", color: "#4FBBAA" },
           ].map(r => (
-            <a key={r.name} href={r.href} target={r.href.startsWith("http") ? "_blank" : undefined} rel={r.href.startsWith("http") ? "noopener noreferrer" : undefined}
+            <a key={r.name} href={withBase(r.href)} target={r.href.startsWith("http") ? "_blank" : undefined} rel={r.href.startsWith("http") ? "noopener noreferrer" : undefined}
               style={{ display: "block", background: CARD, border: `1px solid ${r.color}30`, borderLeft: `3px solid ${r.color}`, borderRadius: 12, padding: 16, textDecoration: "none" }}>
               <p style={{ color: r.color, fontWeight: 700, fontSize: 14, marginBottom: 6 }}>{r.name}{r.href.startsWith("http") ? " ↗" : " →"}</p>
               <p style={{ color: MUTED, fontSize: 12, lineHeight: 1.5 }}>{r.desc}</p>

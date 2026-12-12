@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import VideoEmbed from "@/components/VideoEmbed";
+import { withBase } from "@/lib/site";
 
 const BG = "#07070F";
 const CARD = "#12121F";
@@ -476,10 +477,10 @@ export default function Hebrews8GuidePage() {
             dangerouslySetInnerHTML={{ __html: "Hebrews 8 is the theological center of the letter. Chapters 9 and 10 develop the sacrifice and the Day of Atonement typology that chapter 8 introduces. Chapter 4:14-16 prepares the ground for approaching the throne of grace with confidence." }}
           />
           <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="/bible-study" style={{ display: "inline-block", padding: "0.65rem 1.5rem", borderRadius: 10, background: `${GREEN}20`, color: GREEN, fontWeight: 700, fontSize: "0.85rem", border: `1px solid ${GREEN}40`, textDecoration: "none" }}>
+            <a href={withBase("/bible-study")} style={{ display: "inline-block", padding: "0.65rem 1.5rem", borderRadius: 10, background: `${GREEN}20`, color: GREEN, fontWeight: 700, fontSize: "0.85rem", border: `1px solid ${GREEN}40`, textDecoration: "none" }}>
               Open Bible Study Tool
             </a>
-            <a href="/commentary-guide" style={{ display: "inline-block", padding: "0.65rem 1.5rem", borderRadius: 10, background: "rgba(255,255,255,0.04)", color: MUTED, fontWeight: 700, fontSize: "0.85rem", border: `1px solid ${BORDER}`, textDecoration: "none" }}>
+            <a href={withBase("/commentary-guide")} style={{ display: "inline-block", padding: "0.65rem 1.5rem", borderRadius: 10, background: "rgba(255,255,255,0.04)", color: MUTED, fontWeight: 700, fontSize: "0.85rem", border: `1px solid ${BORDER}`, textDecoration: "none" }}>
               Commentary Guide
             </a>
           </div>
